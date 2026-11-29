@@ -200,3 +200,35 @@ This project demonstrates how Splunk can be used to analyze HTTP traffic and det
 
 
 
+
+
+## Beginner-Friendly Terms & Investigation Guide
+
+| Term | Plain-English meaning |
+|---|---|
+| **HTTP log** | A record of requests made to a website or web application and the responses returned by the server. |
+| **SSH log** | A record of remote login activity using the Secure Shell protocol, commonly on TCP port 22. |
+| **HTTP status code** | The server's response category: 2xx success, 3xx redirect, 4xx client request issue, and 5xx server error. |
+| **Authentication** | Checking a user's identity before allowing access. |
+| **Brute-force attempt** | Repeated password or credential guessing. |
+| **Timestamp** | The date and time when an event was recorded. Confirm timezone settings before correlating different sources. |
+| **Source IP** | The address recorded as the origin of a connection or request. It may represent a proxy or shared gateway. |
+| **Correlation** | Connecting events from HTTP and SSH logs to see whether they form a related sequence. |
+| **Attack timeline** | A chronological summary of activity, used to explain what happened and when. |
+| **Splunk SPL** | The search language used to filter, group, count, and visualize events in Splunk. |
+| **False positive** | An alert that looks suspicious but is explained by legitimate activity. |
+
+### How to read the results
+
+A web request followed by failed SSH logins from the same IP can be worth investigating, but it does not prove the same actor performed both actions. Check timestamps, host context, NAT or proxy details, and other available evidence before drawing a conclusion.
+
+
+---
+
+## Maintainer & Learning Notes
+
+Maintained by **Praharsh Kumar** as part of an entry-level cybersecurity and technical learning portfolio. This README is written to help beginners understand the purpose of the project and the terms used in it.
+
+When reusing any dataset, screenshot, sample log, code, or other third-party material, keep the original author's credit and follow the source project's license. Existing source references in this README are retained.
+
+[GitHub](https://github.com/praharshkumar23) · [LinkedIn](https://www.linkedin.com/in/praharshkumar23)
