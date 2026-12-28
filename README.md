@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  ![Splunk](https://img.shields.io/badge/SIEM-Splunk-000000?logo=splunk)
-  ![Data](https://img.shields.io/badge/Telemetry-Zeek--style%20HTTP-blue)
-  ![Sample](https://img.shields.io/badge/Sample-3%2C000%20events-2F855A)
+  <img alt="Splunk" src="https://img.shields.io/badge/SIEM-Splunk-000000?logo=splunk" />
+  <img alt="Data" src="https://img.shields.io/badge/Telemetry-Zeek--style%20HTTP-blue" />
+  <img alt="Sample" src="https://img.shields.io/badge/Sample-3%2C000%20events-2F855A" />
 </p>
 
 A hands-on Splunk exercise using Zeek-style HTTP records to explore web requests, response codes, user agents, requested URIs and response-body sizes.
