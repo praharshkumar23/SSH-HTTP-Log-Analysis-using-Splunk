@@ -63,7 +63,7 @@ This project aims to:
 
 ---
 
-> **Repository scope:** The committed `http_logs.json` contains 3,000 HTTP records across 50 unique client IPs. This repository snapshot does not include a separate SSH log file, so the included evidence supports HTTP analysis rather than a combined SSH/HTTP correlation claim. The seven `event_type` values are labels supplied in the sample, not independent detection results.
+> **Verified dataset profile:** The committed `http_logs.json` contains 3,000 HTTP records across 50 unique client IPs. It includes GET (1,346), POST (1,353), OPTIONS (77), CONNECT (77), DELETE (74) and PUT (73) methods. The seven `event_type` values are labels supplied in the dataset, not independent detection results. This repository snapshot contains no separate SSH log file, so the evidence here supports HTTP analysis only.
 
 ## 📥 Data Ingestion Steps
 
@@ -137,7 +137,7 @@ user_agent IN ("sqlmap/1.5.1", "curl/7.68.0", "python-requests/2.25.1", "botnet-
 ```
 
 **Purpose:**
-Identifies automated tools often used for scanning, exploitation, or bot activity.
+Surfaces client-supplied User-Agent strings that may indicate scripted activity. User-Agent values are easy to spoof and are not proof of a tool or attacker.
 <img width="1919" height="963" alt="17" src="https://github.com/user-attachments/assets/db11f260-3b29-4932-be97-78cec8fb364a" />
 
 ---
@@ -151,7 +151,7 @@ index=http_lab resp_body_len>500000
 ```
 
 **Purpose:**
-Helps identify abnormal data transfers that may indicate data leakage or exfiltration.
+Surfaces large HTTP response bodies for review. A large response is not proof of data exfiltration; validate the requested resource, user, destination and business context.
 <img width="1919" height="963" alt="18" src="https://github.com/user-attachments/assets/4584c2c1-dceb-4e45-8559-27d0ba358415" />
 
 ---
@@ -165,20 +165,21 @@ uri IN ("/admin","/shell.php","/etc/passwd")
 ```
 
 **Purpose:**
-Detects attempts to access sensitive files, admin panels, or web shells.
+Surfaces requests for sensitive-looking paths. Check the response code and server-side evidence; a request does not prove that the resource existed or that access succeeded.
 <img width="1919" height="940" alt="19" src="https://github.com/user-attachments/assets/e80c1ebf-8322-4b7b-8d68-9ee7680c9232" />
 
 ---
 
 ## 🚨 Security Insights
 
-Using this lab, you can:
+Use this lab to practise investigating:
 
-* Detect malicious web reconnaissance activity
-* Identify brute-force or vulnerability scanning tools
-* Monitor abnormal HTTP behavior
-* Spot potential data exfiltration attempts
-* Build detection logic used in real SOC environments
+* Requests to sensitive-looking paths such as `/admin`, `/shell.php` and `/etc/passwd`.
+* User-Agent values associated with scripted tools.
+* Unusual request methods and HTTP error responses.
+* Large response bodies that need contextual review.
+
+These are investigation leads in a synthetic sample, not confirmed malicious activity.
 
 ---
 
@@ -245,7 +246,16 @@ A web request followed by failed SSH logins from the same IP can be worth invest
 
 ---
 
+## Related SOC Projects
+
+- [Web Traffic Dashboard with Splunk](https://github.com/praharshkumar23/Splunk-Dashboard-for-Web-Traffic-Logs) — Apache access-log dashboard and response-code analysis.
+- [Multi-Source Log Correlation Lab](https://github.com/praharshkumar23/SOC-Multi-Source-Log-Correlation-Lab) — correlate web activity with Linux authentication and firewall logs.
+- [SSH Log Analysis with Splunk](https://github.com/praharshkumar23/SSH-Log-Analysis-using-Splunk) — a separate SSH authentication investigation dataset.
+- [SOC Analyst Playbooks](https://github.com/praharshkumar23/soc-analyst-playbooks) — investigation steps and reusable L1 triage templates.
+
 ## Maintainer & Learning Notes
+
+Official references: [Splunk Search Reference](https://help.splunk.com/en/splunk-enterprise/search/spl-search-reference) · [Zeek HTTP Log Reference](https://docs.zeek.org/en/current/reference/logs/http.html) · [MITRE ATT&CK](https://attack.mitre.org/).
 
 Maintained by **Praharsh Kumar** as part of an entry-level cybersecurity and technical learning portfolio. This README is written to help beginners understand the purpose of the project and the terms used in it.
 
