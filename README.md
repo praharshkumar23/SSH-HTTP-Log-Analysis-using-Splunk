@@ -43,6 +43,7 @@ This project aims to:
 - [Learning Outcomes](#learning-outcomes)
 - [Conclusion](#conclusion)
 - [Beginner-Friendly Terms & Investigation Guide](#beginner-friendly-terms-investigation-guide)
+- [Related SOC Projects](#related-soc-projects)
 - [Maintainer & Learning Notes](#maintainer-learning-notes)
 
 ## 🧰 Tools & Technologies
@@ -100,7 +101,7 @@ This project aims to:
 
 ## 🔍 Lab Tasks & SPL Queries
 
-### 🔹 Task 1: Find the Top 10 Endpoints Generating Web Traffic
+### 🔹 Task 1: Find the Top 10 Client IPs Generating Web Traffic
 
 ```spl
 index=http_lab
